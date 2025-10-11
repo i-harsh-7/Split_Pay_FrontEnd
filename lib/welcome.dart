@@ -1,6 +1,146 @@
+// import 'package:flutter/material.dart';
+// import '../theme/app_theme.dart';
+// import '../auth/login.dart';
+// import '../auth/sign_up.dart';
+// import '../home_panel.dart';
+// import '../widgets/wavy_header.dart';
+//
+// class WelcomeScreen extends StatelessWidget {
+//   const WelcomeScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final scheme = AppTheme.lightTheme.colorScheme;
+//
+//     return Scaffold(
+//       backgroundColor: AppTheme.lightTheme.scaffoldBackgroundColor,
+//       body: Column(
+//         children: [
+//           const WavyHeader(heightFactor: 0.30),
+//           Expanded(
+//             child: Padding(
+//               padding: const EdgeInsets.all(32.0),
+//               child: Column(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   Text(
+//                     'Welcome',
+//                     style: TextStyle(
+//                       fontSize: 36,
+//                       fontWeight: FontWeight.bold,
+//                       color: scheme.onSurface,
+//                     ),
+//                   ),
+//                   const SizedBox(height: 10),
+//                   Text(
+//                     'Lorem ipsum dolor sit amet consectetur.\nLorem id sit',
+//                     style: TextStyle(
+//                       fontSize: 16,
+//                       color: scheme.onSurface.withValues(alpha: 0.7),
+//                       height: 1.5,
+//                     ),
+//                   ),
+//                   const Spacer(),
+//                   Align(
+//                     alignment: Alignment.centerRight,
+//                     child: ElevatedButton(
+//                       onPressed: () {
+//                         Navigator.push(
+//                           context,
+//                           MaterialPageRoute(builder: (_) => const AuthScreen()),
+//                         );
+//                       },
+//                       style: ElevatedButton.styleFrom(
+//                         shape: const CircleBorder(),
+//                         padding: const EdgeInsets.all(20),
+//                         backgroundColor: scheme.primary,
+//                         foregroundColor: scheme.onPrimary,
+//                       ),
+//                       child: const Icon(Icons.arrow_forward),
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }
+//
+// class AuthScreen extends StatefulWidget {
+//   const AuthScreen({super.key});
+//
+//   @override
+//   State<AuthScreen> createState() => _AuthScreenState();
+// }
+//
+// class _AuthScreenState extends State<AuthScreen> {
+//   bool _isLoginView = true;
+//
+//   void _toggleView() {
+//     setState(() => _isLoginView = !_isLoginView);
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: AppTheme.lightTheme.scaffoldBackgroundColor,
+//       body: SingleChildScrollView(
+//         child: Column(
+//           children: [
+//             WavyHeader(
+//               title: _isLoginView ? 'Sign in' : 'Sign up',
+//               heightFactor: 0.25,
+//             ),
+//             Padding(
+//               padding: const EdgeInsets.symmetric(horizontal: 32.0),
+//               child: AnimatedSwitcher(
+//                 duration: const Duration(milliseconds: 400),
+//                 child: _isLoginView
+//                     ? LoginPage(
+//                   key: const ValueKey('loginForm'),
+//                   onLoginSuccess: () {
+//                     Navigator.pushReplacement(
+//                       context,
+//                       MaterialPageRoute(
+//                         builder: (_) => MainScreen(isDarkMode: false, onToggleDarkMode: (_) {}),
+//                       ),
+//                     );
+//                   },
+//                   onSwitchToSignUp: _toggleView,
+//                 )
+//                     : SignUpPage(
+//                   key: const ValueKey('signUpForm'),
+//                   onSignUpSuccess: () {
+//                     Navigator.pushReplacement(
+//                       context,
+//                       MaterialPageRoute(
+//                         builder: (_) => MainScreen(isDarkMode: false, onToggleDarkMode: (_) {}),
+//                       ),
+//                     );
+//                   },
+//                   onSwitchToLogin: _toggleView,
+//                 ),
+//               ),
+//             ),
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+
+
+
+
+
+
 import 'package:flutter/material.dart';
-import 'login/login.dart';
-import 'sign_up/sign_up.dart';
+import 'auth/login.dart';
+import 'auth/sign_up.dart';
 import 'widgets/wavy_header.dart';
 
 class WelcomeScreen extends StatelessWidget {

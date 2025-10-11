@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'panels/profile.dart';
+import 'panels/groups_page.dart'; // ADD THIS IMPORT
 
 class HomePanel extends StatefulWidget {
   const HomePanel({super.key});
@@ -9,7 +10,7 @@ class HomePanel extends StatefulWidget {
 }
 
 class _HomePanelState extends State<HomePanel> {
-  bool isDarkMode = false; // 🔹 Keeps track of theme mode
+  bool isDarkMode = false;
 
   // 🌤️ Light Theme
   final ThemeData _lightTheme = ThemeData(
@@ -146,7 +147,7 @@ class _MainScreenState extends State<MainScreen> {
           onPageChanged: (idx) => setState(() => selectedIndex = idx),
           children: [
             HomePage(openDrawer: () => scaffoldKey.currentState?.openDrawer()),
-            const GroupsPage(),
+            const GroupsPage(), // REPLACE WITH YOUR ACTUAL GROUPS PAGE
             const AddBillPage(),
             const ActivityPage(),
             const ProfilePage(),
@@ -479,17 +480,6 @@ class HomePage extends StatelessWidget {
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w500)),
       trailing: Text(time, style: const TextStyle(color: Colors.grey, fontSize: 12)),
       dense: true,
-    );
-  }
-}
-
-class GroupsPage extends StatelessWidget {
-  const GroupsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Text('Groups Page', style: TextStyle(fontSize: 22)),
     );
   }
 }
